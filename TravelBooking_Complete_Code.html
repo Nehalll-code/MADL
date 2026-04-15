@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Booking System — Complete Code</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;800&display=swap');
+  :root {
+    --bg:#0a0c12;--surface:#12151f;--card:#171b28;--border:#252a3a;
+    --accent:#f97316;--blue:#3b82f6;--green:#22c55e;--purple:#a855f7;--red:#ef4444;
+    --text:#e2e8f0;--muted:#64748b;--code-bg:#0d1117;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6}
+  header{background:linear-gradient(135deg,#1e1033,#0c1a3a);padding:2rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
+  header h1{font-size:1.6rem;font-weight:800;background:linear-gradient(90deg,var(--accent),#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  header p{color:var(--muted);font-size:.85rem;margin-top:.3rem}
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  .tab{padding:.35rem .9rem;border-radius:6px;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.78rem;font-family:'JetBrains Mono',monospace;transition:all .2s;background:var(--card)}
+  .tab.active,.tab:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{max-width:1100px;margin:0 auto;padding:2rem}
+  .section{display:none}.section.active{display:block}
+  .file-block{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:1.5rem;overflow:hidden}
+  .file-header{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem;background:var(--surface);border-bottom:1px solid var(--border)}
+  .file-badge{padding:.2rem .6rem;border-radius:5px;font-size:.7rem;font-family:'JetBrains Mono',monospace;font-weight:600}
+  .badge-java{background:rgba(249,115,22,.15);color:var(--accent);border:1px solid rgba(249,115,22,.3)}
+  .badge-xml{background:rgba(59,130,246,.15);color:var(--blue);border:1px solid rgba(59,130,246,.3)}
+  .badge-gradle{background:rgba(168,85,247,.15);color:var(--purple);border:1px solid rgba(168,85,247,.3)}
+  .file-name{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text)}
+  pre{background:var(--code-bg);padding:1.2rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.76rem;line-height:1.7;color:#c9d1d9;margin:0}
+  .note{background:rgba(34,197,94,.07);border-left:3px solid var(--green);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-size:.83rem;color:#86efac;margin-bottom:1rem}
+  .flow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem}
+  .flow-step{background:var(--card);border:1px solid var(--border);padding:.6rem 1.2rem;border-radius:8px;font-size:.85rem;font-weight:600}
+  .flow-arrow{color:var(--muted)}
+  footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);margin-top:3rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>✈ Travel Booking System</h1>
+  <p>Android Studio · Java + XML · SQLite · 3 Activities · ICT 3268 MAD Lab</p>
+  <div class="tabs">
+    <div class="tab active" onclick="show('overview',this)">Overview</div>
+    <div class="tab" onclick="show('db',this)">DatabaseHelper</div>
+    <div class="tab" onclick="show('act1',this)">Activity 1 — Booking</div>
+    <div class="tab" onclick="show('act2',this)">Activity 2 — Summary</div>
+    <div class="tab" onclick="show('act3',this)">Activity 3 — DB Ops</div>
+    <div class="tab" onclick="show('layouts',this)">XML Layouts</div>
+    <div class="tab" onclick="show('config',this)">Config Files</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ OVERVIEW ══ -->
+<div class="section active" id="overview">
+  <div class="note">📁 Package: com.example.travelbooking | Min SDK: 21 | Target SDK: 34</div>
+
+  <div class="flow">
+    <div class="flow-step">📋 BookingActivity</div>
+    <div class="flow-arrow">──▶</div>
+    <div class="flow-step">✅ SummaryActivity</div>
+    <div class="flow-arrow">──▶</div>
+    <div class="flow-step">🗄️ DatabaseActivity</div>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-java">JAVA</span><span class="file-name">Project Structure</span></div>
+    <pre>
+TravelBooking/
+├── app/src/main/
+│   ├── AndroidManifest.xml
+│   ├── java/com/example/travelbooking/
+│   │   ├── DatabaseHelper.java      ← SQLite CRUD helper
+│   │   ├── BookingActivity.java     ← Activity 1: Input form
+│   │   ├── SummaryActivity.java     ← Activity 2: Review screen
+│   │   └── DatabaseActivity.java   ← Activity 3: DB operations
+│   └── res/
+│       ├── layout/
+│       │   ├── activity_booking.xml
+│       │   ├── activity_summary.xml
+│       │   ├── activity_database.xml
+│       │   └── dialog_update.xml
+│       ├── drawable/
+│       │   ├── input_bg.xml
+│       │   └── spinner_bg.xml
+│       └── values/
+│           ├── strings.xml
+│           └── styles.xml
+
+PRICE LOGIC:
+  Bus   → ₹500 / ticket
+  Train → ₹800 / ticket
+  Car   → ₹1000 / ticket
+  Total = tickets × price_per_ticket
+
+DB TABLE: bookings
+  id (PK, AUTOINCREMENT) | name | tickets | transport | seat | total_price
+    </pre>
+  </div>
+</div>
+
+<!-- ══ DATABASE HELPER ══ -->
+<div class="section" id="db">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-java">JAVA</span><span class="file-name">DatabaseHelper.java</span></div>
+    <pre>package com.example.travelbooking;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+
+    private static final String DATABASE_NAME    = "TravelBooking.db";
+    private static final int    DATABASE_VERSION = 1;
+
+    public static final String TABLE_BOOKINGS  = "bookings";
+    public static final String COL_ID          = "id";
+    public static final String COL_NAME        = "name";
+    public static final String COL_TICKETS     = "tickets";
+    public static final String COL_TRANSPORT   = "transport";
+    public static final String COL_SEAT        = "seat";
+    public static final String COL_TOTAL_PRICE = "total_price";
+
+    private static final String CREATE_TABLE =
+            "CREATE TABLE " + TABLE_BOOKINGS + " (" +
+            COL_ID          + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            COL_NAME        + " TEXT NOT NULL, "  +
+            COL_TICKETS     + " INTEGER NOT NULL, " +
+            COL_TRANSPORT   + " TEXT NOT NULL, "  +
+            COL_SEAT        + " TEXT NOT NULL, "  +
+            COL_TOTAL_PRICE + " INTEGER NOT NULL" +
+            ");";
+
+    public DatabaseHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) { db.execSQL(CREATE_TABLE); }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_BOOKINGS);
+        onCreate(db);
+    }
+
+    // ── INSERT ──
+    public long insertBooking(String name, int tickets, String transport,
+                              String seat, int totalPrice) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COL_NAME, name);        cv.put(COL_TICKETS, tickets);
+        cv.put(COL_TRANSPORT, transport); cv.put(COL_SEAT, seat);
+        cv.put(COL_TOTAL_PRICE, totalPrice);
+        long id = db.insert(TABLE_BOOKINGS, null, cv);
+        db.close();
+        return id;
+    }
+
+    // ── VIEW ALL ──
+    public Cursor getAllBookings() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS
+                + " ORDER BY " + COL_ID + " DESC", null);
+    }
+
+    // ── GET BY ID ──
+    public Cursor getBookingById(int id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_BOOKINGS
+                + " WHERE " + COL_ID + " = ?", new String[]{String.valueOf(id)});
+    }
+
+    // ── UPDATE ──
+    public int updateBooking(int id, String name, int tickets, String transport,
+                             String seat, int totalPrice) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COL_NAME, name);        cv.put(COL_TICKETS, tickets);
+        cv.put(COL_TRANSPORT, transport); cv.put(COL_SEAT, seat);
+        cv.put(COL_TOTAL_PRICE, totalPrice);
+        int rows = db.update(TABLE_BOOKINGS, cv,
+                COL_ID + " = ?", new String[]{String.valueOf(id)});
+        db.close();
+        return rows;
+    }
+
+    // ── DELETE ──
+    public int deleteBooking(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_BOOKINGS,
+                COL_ID + " = ?", new String[]{String.valueOf(id)});
+        db.close();
+        return rows;
+    }
+
+    // ── COUNT ──
+    public int getBookingCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_BOOKINGS, null);
+        c.moveToFirst(); int count = c.getInt(0); c.close(); return count;
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ══ ACTIVITY 1 ══ -->
+<div class="section" id="act1">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-java">JAVA</span><span class="file-name">BookingActivity.java</span></div>
+    <pre>package com.example.travelbooking;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class BookingActivity extends AppCompatActivity {
+
+    private EditText etName, etTickets;
+    private Spinner  spinnerTransport;
+    private RadioGroup rgSeat;
+    private RadioButton rbWindow, rbAisle;
+    private Button btnSubmit;
+
+    private static final int PRICE_BUS   = 500;
+    private static final int PRICE_TRAIN = 800;
+    private static final int PRICE_CAR   = 1000;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_booking);
+
+        etName           = findViewById(R.id.etName);
+        etTickets        = findViewById(R.id.etTickets);
+        spinnerTransport = findViewById(R.id.spinnerTransport);
+        rgSeat           = findViewById(R.id.rgSeat);
+        rbWindow         = findViewById(R.id.rbWindow);
+        rbAisle          = findViewById(R.id.rbAisle);
+        btnSubmit        = findViewById(R.id.btnSubmit);
+
+        String[] transportOptions = {"Bus", "Train", "Car"};
+        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(
+                this, android.R.layout.simple_spinner_item, transportOptions);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerTransport.setAdapter(adapter);
+
+        spinnerTransport.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parent, View view, int pos, long id) {
+                int price = getPriceForTransport(transportOptions[pos]);
+                Toast.makeText(BookingActivity.this,
+                        transportOptions[pos] + " → ₹" + price + " per ticket",
+                        Toast.LENGTH_SHORT).show();
+            }
+            @Override public void onNothingSelected(AdapterView&lt;?&gt; parent) {}
+        });
+
+        btnSubmit.setOnClickListener(v -> submitBooking());
+    }
+
+    private void submitBooking() {
+        String name    = etName.getText().toString().trim();
+        String tickStr = etTickets.getText().toString().trim();
+
+        if (name.isEmpty())    { etName.setError("Enter customer name!"); etName.requestFocus(); return; }
+        if (tickStr.isEmpty()) { etTickets.setError("Enter number of tickets!"); etTickets.requestFocus(); return; }
+
+        int numTickets = Integer.parseInt(tickStr);
+        if (numTickets &lt;= 0)  { etTickets.setError("Must be at least 1!"); return; }
+        if (rgSeat.getCheckedRadioButtonId() == -1) {
+            Toast.makeText(this, "Select seat preference!", Toast.LENGTH_SHORT).show(); return;
+        }
+
+        String transport   = spinnerTransport.getSelectedItem().toString();
+        String seatPref    = rbWindow.isChecked() ? "Window" : "Aisle";
+        int    totalPrice  = numTickets * getPriceForTransport(transport);
+
+        Intent intent = new Intent(this, SummaryActivity.class);
+        intent.putExtra("name",       name);
+        intent.putExtra("tickets",    numTickets);
+        intent.putExtra("transport",  transport);
+        intent.putExtra("seat",       seatPref);
+        intent.putExtra("totalPrice", totalPrice);
+        startActivity(intent);
+    }
+
+    private int getPriceForTransport(String transport) {
+        switch (transport) {
+            case "Train": return PRICE_TRAIN;
+            case "Car":   return PRICE_CAR;
+            default:      return PRICE_BUS;
+        }
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ══ ACTIVITY 2 ══ -->
+<div class="section" id="act2">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-java">JAVA</span><span class="file-name">SummaryActivity.java</span></div>
+    <pre>package com.example.travelbooking;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SummaryActivity extends AppCompatActivity {
+
+    private TextView tvName, tvTickets, tvTransport, tvSeat, tvTotalPrice;
+    private Button   btnEdit, btnNext;
+
+    private String name, transport, seat;
+    private int    tickets, totalPrice;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_summary);
+
+        tvName       = findViewById(R.id.tvName);
+        tvTickets    = findViewById(R.id.tvTickets);
+        tvTransport  = findViewById(R.id.tvTransport);
+        tvSeat       = findViewById(R.id.tvSeat);
+        tvTotalPrice = findViewById(R.id.tvTotalPrice);
+        btnEdit      = findViewById(R.id.btnEdit);
+        btnNext      = findViewById(R.id.btnNext);
+
+        Intent intent = getIntent();
+        name        = intent.getStringExtra("name");
+        tickets     = intent.getIntExtra("tickets",    0);
+        transport   = intent.getStringExtra("transport");
+        seat        = intent.getStringExtra("seat");
+        totalPrice  = intent.getIntExtra("totalPrice", 0);
+
+        tvName.setText(name);
+        tvTickets.setText(String.valueOf(tickets));
+        tvTransport.setText(transport);
+        tvSeat.setText(seat);
+        tvTotalPrice.setText("₹" + totalPrice);
+
+        // Edit → go back to Booking screen
+        btnEdit.setOnClickListener(v -> finish());
+
+        // Next → go to Database screen
+        btnNext.setOnClickListener(v -> {
+            Intent dbIntent = new Intent(SummaryActivity.this, DatabaseActivity.class);
+            dbIntent.putExtra("name",       name);
+            dbIntent.putExtra("tickets",    tickets);
+            dbIntent.putExtra("transport",  transport);
+            dbIntent.putExtra("seat",       seat);
+            dbIntent.putExtra("totalPrice", totalPrice);
+            startActivity(dbIntent);
+        });
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ══ ACTIVITY 3 ══ -->
+<div class="section" id="act3">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-java">JAVA</span><span class="file-name">DatabaseActivity.java</span></div>
+    <pre>package com.example.travelbooking;
+
+import android.content.Intent;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DatabaseActivity extends AppCompatActivity {
+
+    private DatabaseHelper dbHelper;
+    private Button   btnInsert, btnViewAll;
+    private ListView lvBookings;
+    private TextView tvStatus;
+
+    private String name, transport, seat;
+    private int    tickets, totalPrice;
+
+    private List&lt;String&gt;  displayList = new ArrayList&lt;&gt;();
+    private List&lt;Integer&gt; idList      = new ArrayList&lt;&gt;();
+    private ArrayAdapter&lt;String&gt; adapter;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_database);
+
+        dbHelper  = new DatabaseHelper(this);
+        btnInsert  = findViewById(R.id.btnInsert);
+        btnViewAll = findViewById(R.id.btnViewAll);
+        lvBookings = findViewById(R.id.lvBookings);
+        tvStatus   = findViewById(R.id.tvStatus);
+
+        Intent intent = getIntent();
+        name       = intent.getStringExtra("name");
+        tickets    = intent.getIntExtra("tickets",    0);
+        transport  = intent.getStringExtra("transport");
+        seat       = intent.getStringExtra("seat");
+        totalPrice = intent.getIntExtra("totalPrice", 0);
+
+        adapter = new ArrayAdapter&lt;&gt;(this,
+                android.R.layout.simple_list_item_1, displayList);
+        lvBookings.setAdapter(adapter);
+        registerForContextMenu(lvBookings);
+
+        loadAllBookings();
+        updateStatus();
+
+        // ── INSERT ──
+        btnInsert.setOnClickListener(v -> {
+            if (name == null || name.isEmpty()) {
+                Toast.makeText(this, "No booking data. Go back and fill the form.", Toast.LENGTH_LONG).show();
+                return;
+            }
+            long rowId = dbHelper.insertBooking(name, tickets, transport, seat, totalPrice);
+            if (rowId &gt; 0) {
+                Toast.makeText(this, "✅ Booking saved! ID: " + rowId, Toast.LENGTH_SHORT).show();
+                loadAllBookings(); updateStatus();
+                name = null;
+                btnInsert.setEnabled(false);
+                btnInsert.setText("✅ Inserted");
+            } else {
+                Toast.makeText(this, "❌ Insert failed!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        // ── VIEW ALL ──
+        btnViewAll.setOnClickListener(v -> loadAllBookings());
+
+        // ── CLICK → Show Details ──
+        lvBookings.setOnItemClickListener((parent, view, pos, id) ->
+                showDetailsDialog(idList.get(pos)));
+    }
+
+    // ── Context Menu (long press) → Update / Delete ──
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo info) {
+        super.onCreateContextMenu(menu, v, info);
+        menu.setHeaderTitle("Choose Operation");
+        menu.add(0, 1, 0, "✏️  Update Record");
+        menu.add(0, 2, 0, "🗑️  Delete Record");
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+        AdapterView.AdapterContextMenuInfo info =
+                (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        int bookingId = idList.get(info.position);
+        if (item.getItemId() == 1) showUpdateDialog(bookingId);
+        else if (item.getItemId() == 2) showDeleteConfirmation(bookingId);
+        return true;
+    }
+
+    // ── Load all records into ListView ──
+    private void loadAllBookings() {
+        displayList.clear(); idList.clear();
+        Cursor cursor = dbHelper.getAllBookings();
+        if (cursor.getCount() == 0) {
+            displayList.add("No bookings found. Tap INSERT to add one.");
+        } else {
+            while (cursor.moveToNext()) {
+                int    id    = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ID));
+                String n     = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_NAME));
+                String trans = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TRANSPORT));
+                int    price = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_TOTAL_PRICE));
+                idList.add(id);
+                displayList.add("ID:" + id + "  " + n + "  |  " + trans + "  |  ₹" + price);
+            }
+        }
+        cursor.close();
+        adapter.notifyDataSetChanged();
+        updateStatus();
+    }
+
+    // ── Show Full Details Dialog ──
+    private void showDetailsDialog(int bookingId) {
+        Cursor c = dbHelper.getBookingById(bookingId);
+        if (!c.moveToFirst()) { c.close(); return; }
+        String details =
+            "ID       : " + c.getInt(c.getColumnIndexOrThrow(DatabaseHelper.COL_ID))         + "\n" +
+            "Name     : " + c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_NAME))     + "\n" +
+            "Tickets  : " + c.getInt(c.getColumnIndexOrThrow(DatabaseHelper.COL_TICKETS))     + "\n" +
+            "Transport: " + c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_TRANSPORT))+ "\n" +
+            "Seat     : " + c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_SEAT))     + "\n" +
+            "Total    : ₹"+ c.getInt(c.getColumnIndexOrThrow(DatabaseHelper.COL_TOTAL_PRICE));
+        c.close();
+        new AlertDialog.Builder(this)
+            .setTitle("Booking Details")
+            .setMessage(details)
+            .setPositiveButton("Close", null)
+            .setNeutralButton("Update", (d,w) -> showUpdateDialog(bookingId))
+            .setNegativeButton("Delete", (d,w) -> showDeleteConfirmation(bookingId))
+            .show();
+    }
+
+    // ── Update Dialog ──
+    private void showUpdateDialog(int bookingId) {
+        Cursor c = dbHelper.getBookingById(bookingId);
+        if (!c.moveToFirst()) { c.close(); return; }
+        String curName = c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_NAME));
+        int curTickets = c.getInt(c.getColumnIndexOrThrow(DatabaseHelper.COL_TICKETS));
+        String curTransport = c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_TRANSPORT));
+        String curSeat = c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_SEAT));
+        c.close();
+
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_update, null);
+        EditText etUpdName    = dialogView.findViewById(R.id.etUpdName);
+        EditText etUpdTickets = dialogView.findViewById(R.id.etUpdTickets);
+        Spinner  spUpdTransport = dialogView.findViewById(R.id.spUpdTransport);
+        RadioGroup rgUpdSeat  = dialogView.findViewById(R.id.rgUpdSeat);
+        RadioButton rbUpdWindow = dialogView.findViewById(R.id.rbUpdWindow);
+        RadioButton rbUpdAisle  = dialogView.findViewById(R.id.rbUpdAisle);
+
+        etUpdName.setText(curName);
+        etUpdTickets.setText(String.valueOf(curTickets));
+        String[] opts = {"Bus","Train","Car"};
+        spUpdTransport.setAdapter(new ArrayAdapter&lt;&gt;(this,
+                android.R.layout.simple_spinner_dropdown_item, opts));
+        for (int i=0;i&lt;opts.length;i++) if(opts[i].equals(curTransport)) spUpdTransport.setSelection(i);
+        if (curSeat.equals("Window")) rbUpdWindow.setChecked(true);
+        else rbUpdAisle.setChecked(true);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle("Update Booking #" + bookingId)
+            .setView(dialogView)
+            .setPositiveButton("Save", null)
+            .setNegativeButton("Cancel", null)
+            .create();
+
+        dialog.setOnShowListener(d -> {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(btn -> {
+                String newName = etUpdName.getText().toString().trim();
+                String newTickStr = etUpdTickets.getText().toString().trim();
+                if (newName.isEmpty())    { etUpdName.setError("Required!"); return; }
+                if (newTickStr.isEmpty()) { etUpdTickets.setError("Required!"); return; }
+                int newTickets = Integer.parseInt(newTickStr);
+                if (newTickets &lt;= 0)     { etUpdTickets.setError("Min 1!"); return; }
+                if (rgUpdSeat.getCheckedRadioButtonId() == -1) {
+                    Toast.makeText(this,"Select seat!",Toast.LENGTH_SHORT).show(); return; }
+                String newTransport = spUpdTransport.getSelectedItem().toString();
+                String newSeat = rbUpdWindow.isChecked() ? "Window" : "Aisle";
+                int newPrice = newTickets * getPriceForTransport(newTransport);
+                int rows = dbHelper.updateBooking(bookingId, newName, newTickets,
+                        newTransport, newSeat, newPrice);
+                if (rows &gt; 0) {
+                    Toast.makeText(this,"✅ Booking #"+bookingId+" updated!",Toast.LENGTH_SHORT).show();
+                    loadAllBookings(); dialog.dismiss();
+                } else Toast.makeText(this,"❌ Update failed!",Toast.LENGTH_SHORT).show();
+            });
+        });
+        dialog.show();
+    }
+
+    // ── Delete Confirmation ──
+    private void showDeleteConfirmation(int bookingId) {
+        new AlertDialog.Builder(this)
+            .setTitle("Delete Booking")
+            .setMessage("Delete Booking #" + bookingId + "? This cannot be undone.")
+            .setPositiveButton("Delete", (d,w) -> {
+                int rows = dbHelper.deleteBooking(bookingId);
+                if (rows &gt; 0) {
+                    Toast.makeText(this,"🗑️ Booking #"+bookingId+" deleted!",Toast.LENGTH_SHORT).show();
+                    loadAllBookings();
+                } else Toast.makeText(this,"❌ Delete failed!",Toast.LENGTH_SHORT).show();
+            })
+            .setNegativeButton("Cancel", null).show();
+    }
+
+    private int getPriceForTransport(String t) {
+        switch (t) { case "Train": return 800; case "Car": return 1000; default: return 500; }
+    }
+
+    private void updateStatus() {
+        tvStatus.setText("Total Bookings in DB: " + dbHelper.getBookingCount());
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ══ LAYOUTS ══ -->
+<div class="section" id="layouts">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-xml">XML</span><span class="file-name">activity_booking.xml</span></div>
+    <pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F0F4F8"&gt;
+  &lt;LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="20dp"&gt;
+
+    &lt;!-- Header --&gt;
+    &lt;LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="#1A237E"
+        android:padding="20dp" android:layout_marginBottom="20dp"&gt;
+      &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:text="✈ Travel Booking" android:textSize="26sp"
+          android:textStyle="bold" android:textColor="#FFFFFF"/&gt;
+      &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:text="Book your journey in seconds" android:textSize="13sp" android:textColor="#B0BEC5"/&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;!-- Customer Name --&gt;
+    &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Customer Name *" android:textSize="14sp" android:textStyle="bold"
+        android:textColor="#37474F" android:layout_marginBottom="4dp"/&gt;
+    &lt;EditText android:id="@+id/etName"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="Enter full name" android:inputType="textPersonName"
+        android:padding="12dp" android:layout_marginBottom="16dp"/&gt;
+
+    &lt;!-- Number of Tickets --&gt;
+    &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Number of Tickets *" android:textSize="14sp" android:textStyle="bold"
+        android:textColor="#37474F" android:layout_marginBottom="4dp"/&gt;
+    &lt;EditText android:id="@+id/etTickets"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="e.g. 2" android:inputType="number"
+        android:padding="12dp" android:layout_marginBottom="16dp"/&gt;
+
+    &lt;!-- Spinner --&gt;
+    &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Mode of Transport *" android:textSize="14sp" android:textStyle="bold"
+        android:textColor="#37474F" android:layout_marginBottom="4dp"/&gt;
+    &lt;Spinner android:id="@+id/spinnerTransport"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"/&gt;
+
+    &lt;!-- Seat Preference --&gt;
+    &lt;TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Seat Preference *" android:textSize="14sp" android:textStyle="bold"
+        android:textColor="#37474F" android:layout_marginBottom="4dp"/&gt;
+    &lt;RadioGroup android:id="@+id/rgSeat"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="24dp"&gt;
+      &lt;RadioButton android:id="@+id/rbWindow"
+          android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="1" android:text="🪟  Window" android:textSize="15sp"/&gt;
+      &lt;RadioButton android:id="@+id/rbAisle"
+          android:layout_width="0dp" android:layout_height="wrap_content"
+          android:layout_weight="1" android:text="🚶  Aisle"  android:textSize="15sp"/&gt;
+    &lt;/RadioGroup&gt;
+
+    &lt;!-- Submit --&gt;
+    &lt;Button android:id="@+id/btnSubmit"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:text="CONTINUE TO SUMMARY  ➜"
+        android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF"
+        android:background="#1A237E"/&gt;
+
+  &lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;</pre>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-xml">XML</span><span class="file-name">activity_summary.xml (key parts)</span></div>
+    <pre>&lt;!-- TextViews for each field --&gt;
+&lt;TextView android:id="@+id/tvName"       ... /&gt;
+&lt;TextView android:id="@+id/tvTickets"    ... /&gt;
+&lt;TextView android:id="@+id/tvTransport"  ... /&gt;
+&lt;TextView android:id="@+id/tvSeat"       ... /&gt;
+&lt;TextView android:id="@+id/tvTotalPrice" ... /&gt;
+
+&lt;!-- Buttons --&gt;
+&lt;Button android:id="@+id/btnEdit" android:text="✏  EDIT"  .../&gt;
+&lt;Button android:id="@+id/btnNext" android:text="SAVE TO DATABASE  ➜" .../&gt;</pre>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-xml">XML</span><span class="file-name">activity_database.xml (key parts)</span></div>
+    <pre>&lt;Button android:id="@+id/btnInsert"  android:text="INSERT"   .../&gt;
+&lt;Button android:id="@+id/btnViewAll" android:text="VIEW ALL" .../&gt;
+&lt;TextView android:id="@+id/tvStatus" android:text="Total Bookings in DB: 0" .../&gt;
+&lt;ListView android:id="@+id/lvBookings" ... /&gt;
+&lt;!-- Long press list items for Update / Delete context menu --&gt;</pre>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-xml">XML</span><span class="file-name">dialog_update.xml (key parts)</span></div>
+    <pre>&lt;EditText  android:id="@+id/etUpdName"      .../&gt;
+&lt;EditText  android:id="@+id/etUpdTickets"   .../&gt;
+&lt;Spinner   android:id="@+id/spUpdTransport" .../&gt;
+&lt;RadioGroup android:id="@+id/rgUpdSeat"&gt;
+    &lt;RadioButton android:id="@+id/rbUpdWindow" android:text="Window" .../&gt;
+    &lt;RadioButton android:id="@+id/rbUpdAisle"  android:text="Aisle"  .../&gt;
+&lt;/RadioGroup&gt;</pre>
+  </div>
+</div>
+
+<!-- ══ CONFIG ══ -->
+<div class="section" id="config">
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-xml">XML</span><span class="file-name">AndroidManifest.xml</span></div>
+    <pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.travelbooking"&gt;
+  &lt;application android:label="@string/app_name" android:theme="@style/AppTheme"...&gt;
+
+    &lt;activity android:name=".BookingActivity" android:exported="true"&gt;
+      &lt;intent-filter&gt;
+        &lt;action android:name="android.intent.action.MAIN"/&gt;
+        &lt;category android:name="android.intent.category.LAUNCHER"/&gt;
+      &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+
+    &lt;activity android:name=".SummaryActivity"/&gt;
+    &lt;activity android:name=".DatabaseActivity"/&gt;
+
+  &lt;/application&gt;
+&lt;/manifest&gt;</pre>
+  </div>
+
+  <div class="file-block">
+    <div class="file-header"><span class="file-badge badge-gradle">GRADLE</span><span class="file-name">build.gradle (app)</span></div>
+    <pre>android { compileSdk 34; defaultConfig { minSdk 21; targetSdk 34 } }
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+}</pre>
+  </div>
+</div>
+
+</main>
+
+<footer>Travel Booking System · ICT 3268 MAD Lab · MIT MAHE Manipal · Android Studio Java + XML</footer>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
