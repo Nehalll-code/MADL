@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T07: activity_images.xml -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Basic ImageView -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="1. Basic Clickable ImageView" android:textStyle="bold"/>
+        <ImageView android:id="@+id/ivBasic"
+            android:layout_width="80dp" android:layout_height="80dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Image Switcher -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="3. Image Switcher" android:textStyle="bold"/>
+        <ImageView android:id="@+id/ivSwitcher"
+            android:layout_width="120dp" android:layout_height="120dp"
+            android:scaleType="centerCrop"/>
+        <TextView android:id="@+id/tvCaption"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Caption" android:layout_marginBottom="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="16dp">
+            <Button android:id="@+id/btnPrev"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="◀ Prev"/>
+            <Button android:id="@+id/btnNext"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Next ▶"/>
+        </LinearLayout>
+
+        <!-- GridView Images -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="4. GridView with Images" android:textStyle="bold"/>
+        <GridView android:id="@+id/gridImages"
+            android:layout_width="match_parent" android:layout_height="200dp"
+            android:numColumns="3" android:layout_marginBottom="16dp"/>
+
+        <!-- ImageButton -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="5. ImageButton" android:textStyle="bold"/>
+        <ImageButton android:id="@+id/imgBtn"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:src="@android:drawable/ic_menu_share"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Toggle-based image change -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="6. Image changes with Toggle" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ToggleButton android:id="@+id/toggleStatus"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textOn="Online" android:textOff="Offline"
+                android:layout_marginEnd="12dp"/>
+            <ImageView android:id="@+id/ivStatus"
+                android:layout_width="40dp" android:layout_height="40dp"
+                android:src="@android:drawable/presence_offline"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

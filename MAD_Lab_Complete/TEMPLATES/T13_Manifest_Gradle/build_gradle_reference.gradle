@@ -1,0 +1,71 @@
+// ══════════════════════════════════════════════════════════════════════
+// TEMPLATE T13b: build.gradle (Module: app) — REFERENCE
+// ══════════════════════════════════════════════════════════════════════
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.myapp"
+        minSdk 21          // Android 5.0 — supports most devices
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'   // For TabLayout, MaterialButton etc.
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.1'      // For RecyclerView
+    implementation 'androidx.cardview:cardview:1.0.0'              // For CardView
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TEMPLATE T13c: res/values/strings.xml — String arrays for Spinners
+// ══════════════════════════════════════════════════════════════════════
+/*
+<resources>
+    <string name="app_name">My App</string>
+
+    <!-- For Spinner in XML -->
+    <string-array name="vehicle_types">
+        <item>Car</item>
+        <item>Bike</item>
+        <item>Truck</item>
+        <item>Auto</item>
+        <item>Bus</item>
+    </string-array>
+
+    <string-array name="cities">
+        <item>Bangalore</item>
+        <item>Mumbai</item>
+        <item>Delhi</item>
+        <item>Chennai</item>
+        <item>Hyderabad</item>
+    </string-array>
+
+    <string-array name="priorities">
+        <item>High</item>
+        <item>Medium</item>
+        <item>Low</item>
+    </string-array>
+</resources>
+*/

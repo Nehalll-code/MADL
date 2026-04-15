@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T01: activity_main.xml — Multi-Screen Navigation -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Home Screen"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="30dp"/>
+
+    <Button
+        android:id="@+id/btnToScreen2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Go to Screen 2"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnToScreen3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Go to Screen 3"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnToScreen4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Go to Screen 4"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnToScreen5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Go to Screen 5"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnToScreen6"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Go to Screen 6"/>
+
+</LinearLayout>

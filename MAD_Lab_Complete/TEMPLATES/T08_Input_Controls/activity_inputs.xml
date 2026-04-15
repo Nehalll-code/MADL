@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T08: activity_inputs.xml — All Input Controls -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ── EditTexts ── -->
+        <EditText android:id="@+id/etName"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Full Name" android:inputType="textPersonName"
+            android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etEmail"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Email Address" android:inputType="textEmailAddress"
+            android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etPhone"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Phone Number" android:inputType="phone"
+            android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etPassword"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Password" android:inputType="textPassword"
+            android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etNumber"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Age (number)" android:inputType="number"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- ── CheckBoxes ── -->
+        <CheckBox android:id="@+id/cbAgree"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="I agree to Terms &amp; Conditions" android:layout_marginBottom="4dp"/>
+        <CheckBox android:id="@+id/cbNewsletter"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Subscribe to newsletter" android:layout_marginBottom="16dp"/>
+
+        <!-- ── RadioGroup ── -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Gender:" android:textStyle="bold"/>
+        <RadioGroup android:id="@+id/rgGender"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="16dp">
+            <RadioButton android:id="@+id/rbMale"   android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Male"   android:layout_marginEnd="16dp"/>
+            <RadioButton android:id="@+id/rbFemale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Female" android:layout_marginEnd="16dp"/>
+            <RadioButton android:id="@+id/rbOther"  android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Other"/>
+        </RadioGroup>
+
+        <!-- ── ToggleButton ── -->
+        <ToggleButton android:id="@+id/toggleBtn"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textOn="Active" android:textOff="Inactive"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- ── Switch ── -->
+        <Switch android:id="@+id/switchDarkMode"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Dark Mode" android:layout_marginBottom="12dp"/>
+
+        <!-- ── RatingBar ── -->
+        <RatingBar android:id="@+id/ratingBar"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:numStars="5" android:stepSize="0.5" android:rating="3"
+            android:layout_marginBottom="4dp"/>
+        <TextView android:id="@+id/tvRatingResult"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Rating: 3.0 / 5" android:layout_marginBottom="20dp"/>
+
+        <!-- ── Submit ── -->
+        <Button android:id="@+id/btnSubmit"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="SUBMIT"/>
+
+    </LinearLayout>
+</ScrollView>

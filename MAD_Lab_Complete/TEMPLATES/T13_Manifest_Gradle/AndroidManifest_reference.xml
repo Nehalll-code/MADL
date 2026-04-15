@@ -1,0 +1,60 @@
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- TEMPLATE T13: AndroidManifest.xml — COMPLETE REFERENCE           -->
+<!-- Add all your activities here. Copy the <activity> block each time -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.myapp">
+
+    <!-- ── PERMISSIONS (add what your app needs) ── -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+
+        <!-- ── LAUNCHER / MAIN ACTIVITY ── -->
+        <activity android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- ── Register EVERY other activity here ── -->
+        <!-- Pattern: just add android:name=".YourActivityName" -->
+        <activity android:name=".Screen2Activity"/>
+        <activity android:name=".Screen3Activity"/>
+        <activity android:name=".Screen4Activity"/>
+        <activity android:name=".Screen5Activity"/>
+        <activity android:name=".Screen6Activity"/>
+        <activity android:name=".RegistrationActivity"/>
+        <activity android:name=".LoginActivity"/>
+        <activity android:name=".HomeActivity"/>
+        <activity android:name=".ProfileActivity"/>
+        <activity android:name=".SettingsActivity"/>
+        <activity android:name=".ResultActivity"/>
+        <activity android:name=".OrderSummaryActivity"/>
+        <activity android:name=".ConfirmActivity"/>
+        <activity android:name=".BookingActivity"/>
+        <activity android:name=".TicketActivity"/>
+
+        <!-- ── Activity with custom title ── -->
+        <activity android:name=".DetailActivity"
+            android:label="Details"/>
+
+        <!-- ── Activity that goes full screen (no title bar) ── -->
+        <activity android:name=".SplashActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+
+    </application>
+</manifest>

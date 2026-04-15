@@ -1,0 +1,72 @@
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- File: res/menu/popup_menu.xml                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/opt1" android:title="Option 1"/>
+    <item android:id="@+id/opt2" android:title="Option 2"/>
+    <item android:id="@+id/opt3" android:title="Option 3"/>
+</menu>
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- File: res/menu/context_menu.xml                                 -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!--
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/ctxEdit"   android:title="Edit"/>
+    <item android:id="@+id/ctxDelete" android:title="Delete"/>
+    <item android:id="@+id/ctxShare"  android:title="Share"/>
+</menu>
+-->
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- File: res/menu/options_menu.xml  (3-dot / App Bar menu)         -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!--
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/menuSearch"
+        android:title="Search"
+        android:icon="@android:drawable/ic_menu_search"
+        app:showAsAction="ifRoom"/>
+
+    <item android:id="@+id/menuSettings"
+        android:title="Settings"
+        app:showAsAction="never"/>
+
+    <item android:id="@+id/menuAbout"
+        android:title="About"
+        app:showAsAction="never"/>
+</menu>
+-->
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- File: res/layout/activity_menus.xml                             -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!--
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <Button android:id="@+id/btnPopup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show Popup Menu"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Long press any item for Context Menu:"
+        android:textStyle="bold" android:layout_marginBottom="8dp"/>
+
+    <ListView android:id="@+id/lvItems"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+</LinearLayout>
+-->
